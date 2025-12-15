@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven - Your Literary Haven</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">BookHaven</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-cart">
+                        <a href="cart.html" class="cart-link">
+                            <span class="cart-icon"></span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-auth">
+                        <a href="login.html" class="btn-login" id="loginBtn">Login</a>
+                        <a href="signup.html" class="btn-signup" id="signupBtn">Sign Up</a>
+                        <a href="#" class="btn-logout" id="logoutBtn" style="display: none;">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to BookHaven</h1>
+            <p class="hero-subtitle">Discover Your Next Great Read</p>
+            <p class="hero-description">Explore our curated collection of books across genres. From fiction to non-fiction, find the perfect book for every reader.</p>
+            <a href="shop.html" class="btn-primary">Browse Books</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Featured Books</h2>
+            <div class="books-grid" id="featuredBooks">
+                <!-- Books will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Browse by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card fade-in-up" onclick="filterByCategory('Fiction')">
+                    <div class="category-icon">📖</div>
+                    <h3>Fiction</h3>
+                    <p>Imaginative stories and novels</p>
+                    <span class="category-count" id="count-Fiction">0 books</span>
+                </div>
+                <div class="category-card fade-in-up" onclick="filterByCategory('Science')">
+                    <div class="category-icon">🔬</div>
+                    <h3>Science</h3>
+                    <p>Scientific discoveries and research</p>
+                    <span class="category-count" id="count-Science">0 books</span>
+                </div>
+                <div class="category-card fade-in-up" onclick="filterByCategory('History')">
+                    <div class="category-icon">📚</div>
+                    <h3>History</h3>
+                    <p>Historical accounts and events</p>
+                    <span class="category-count" id="count-History">0 books</span>
+                </div>
+                <div class="category-card fade-in-up" onclick="filterByCategory('Self-Help')">
+                    <div class="category-icon">💡</div>
+                    <h3>Self-Help</h3>
+                    <p>Personal growth and development</p>
+                    <span class="category-count" id="count-Self-Help">0 books</span>
+                </div>
+                <div class="category-card fade-in-up" onclick="filterByCategory('Art & Design')">
+                    <div class="category-icon">🎨</div>
+                    <h3>Art & Design</h3>
+                    <p>Creative expressions and designs</p>
+                    <span class="category-count" id="count-Art & Design">0 books</span>
+                </div>
+                <div class="category-card fade-in-up" onclick="filterByCategory('Business')">
+                    <div class="category-icon">💼</div>
+                    <h3>Business</h3>
+                    <p>Entrepreneurship and management</p>
+                    <span class="category-count" id="count-Business">0 books</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BookHaven</h3>
+                    <p>Your trusted source for quality books. Explore, discover, and enjoy reading. We offer a curated collection of books across various genres to satisfy every reader's taste.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">📚 Books for Every Mind</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="shop.html">Fiction</a></li>
+                        <li><a href="shop.html">Science</a></li>
+                        <li><a href="shop.html">History</a></li>
+                        <li><a href="shop.html">Self-Help</a></li>
+                        <li><a href="shop.html">Business</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BookHaven. All rights reserved. | Made with ❤️ for Book Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load featured books on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavAuth();
+            updateCartCount();
+            // Wait a bit to ensure all scripts are loaded
+            setTimeout(loadFeaturedBooks, 100);
+            updateCategoryCounts();
+        });
+
+        // Filter books by category
+        function filterByCategory(category) {
+            // Store category in sessionStorage and redirect to shop page
+            sessionStorage.setItem('selectedCategory', category);
+            window.location.href = 'shop.html';
+        }
+
+        // Update category counts
+        function updateCategoryCounts() {
+            if (typeof booksData === 'undefined' || !booksData) {
+                setTimeout(updateCategoryCounts, 500);
+                return;
+            }
+
+            const categories = ['Fiction', 'Science', 'History', 'Self-Help', 'Art & Design', 'Business'];
+            categories.forEach(category => {
+                const count = booksData.filter(book => book.category === category).length;
+                const countElement = document.getElementById(`count-${category}`);
+                if (countElement) {
+                    countElement.textContent = `${count} books`;
+                }
+            });
+        }
+
+        function loadFeaturedBooks() {
+            try {
+                const featuredContainer = document.getElementById('featuredBooks');
+                
+                if (!featuredContainer) {
+                    console.error('Featured books container not found');
+                    return;
+                }
+                
+                // Check if booksData is available
+                if (typeof booksData === 'undefined' || !booksData || booksData.length === 0) {
+                    console.error('booksData is not loaded');
+                    featuredContainer.innerHTML = '<div style="text-align: center; padding: 4rem; color: var(--text-light);"><p>Loading books...</p></div>';
+                    // Retry after a short delay
+                    setTimeout(loadFeaturedBooks, 500);
+                    return;
+                }
+                
+                const featuredBooks = booksData.slice(0, 6); // Show first 6 books
+                
+                if (featuredBooks.length === 0) {
+                    featuredContainer.innerHTML = '<div style="text-align: center; padding: 4rem; color: var(--text-light);"><p>No featured books available</p></div>';
+                    return;
+                }
+                
+                // Check if helper functions are available
+                const hasRating = typeof generateStarRating === 'function';
+                const hasPrice = typeof formatPrice === 'function';
+                
+                featuredContainer.innerHTML = featuredBooks.map(book => {
+                    let ratingHTML = '';
+                    if (book.rating) {
+                        if (hasRating) {
+                            ratingHTML = `<div class="book-rating">${generateStarRating(parseFloat(book.rating))}<span class="rating-text">(${book.reviews || 0})</span></div>`;
+                        } else {
+                            const stars = '★'.repeat(Math.floor(book.rating));
+                            ratingHTML = `<div class="book-rating">${stars}<span class="rating-text">(${book.reviews || 0})</span></div>`;
+                        }
+                    }
+                    
+                    let priceHTML = '';
+                    if (hasPrice) {
+                        priceHTML = formatPrice(book.price, book.originalPrice);
+                    } else {
+                        priceHTML = `<span class="book-price">₹${book.price.toLocaleString('en-IN')}</span>`;
+                    }
+                    
+                    return `
+                    <div class="book-card fade-in-up">
+                        <div class="book-image">
+                            <img src="${book.image}" alt="${book.title}" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22400%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2218%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%238B4513%22 font-family=%22Arial%22%3E${encodeURIComponent(book.title.substring(0, 20))}%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">by ${book.author}</p>
+                            ${ratingHTML}
+                            <div>${priceHTML}</div>
+                            <a href="shop.html" class="btn-view">View Details</a>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+                
+                // Re-initialize scroll animations for new elements
+                if (typeof initScrollAnimations === 'function') {
+                    setTimeout(() => {
+                        initScrollAnimations();
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('Error loading featured books:', error);
+                const featuredContainer = document.getElementById('featuredBooks');
+                if (featuredContainer) {
+                    featuredContainer.innerHTML = '<div style="text-align: center; padding: 4rem; color: var(--text-light);"><p>Error loading books. Please refresh the page.</p></div>';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+
+

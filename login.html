@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BookHaven</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">BookHaven</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-cart">
+                        <a href="cart.html" class="cart-link">
+                            <span class="cart-icon"></span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-auth">
+                        <a href="login.html" class="btn-login" id="loginBtn">Login</a>
+                        <a href="signup.html" class="btn-signup" id="signupBtn">Sign Up</a>
+                        <a href="#" class="btn-logout" id="logoutBtn" style="display: none;">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1>Welcome Back</h1>
+                    <p class="auth-subtitle">Login to your account</p>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-full">Login</button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+                    </div>
+                    
+                    <div class="demo-info">
+                        <p><strong>Demo Account:</strong></p>
+                        <p>Email: demo@bookstore.com</p>
+                        <p>Password: demo123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BookHaven</h3>
+                    <p>Your trusted source for quality books. Explore, discover, and enjoy reading. We offer a curated collection of books across various genres to satisfy every reader's taste.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <p style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">📚 Books for Every Mind</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="shop.html">Fiction</a></li>
+                        <li><a href="shop.html">Science</a></li>
+                        <li><a href="shop.html">History</a></li>
+                        <li><a href="shop.html">Self-Help</a></li>
+                        <li><a href="shop.html">Business</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BookHaven. All rights reserved. | Made with ❤️ for Book Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavAuth();
+            updateCartCount();
+            
+            // Redirect if already logged in
+            if (isLoggedIn()) {
+                window.location.href = 'index.html';
+            }
+            
+            // Handle login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (login(email, password)) {
+                    showNotification('Login successful! Welcome back!', 'success');
+                    // Redirect to previous page or home
+                    const previousPage = sessionStorage.getItem('previousPage') || 'index.html';
+                    setTimeout(() => {
+                        window.location.href = previousPage;
+                    }, 1500);
+                } else {
+                    showNotification('Invalid email or password. Please try again.', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
